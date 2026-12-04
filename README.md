@@ -1,50 +1,81 @@
 # Caroline’s Bakehouse — Motion Store
 
-A responsive, motion-first storefront for **Caroline’s Bakehouse**, designed around the existing Instagram brand and a DM-first ordering flow.
+A premium, responsive storefront for **Caroline’s Bakehouse**, built around the brand’s burgundy/cream identity and Instagram-first ordering flow.
 
-## Design
+## Experience
 
-Figma: https://www.figma.com/design/y81NVgqrEclAtj1L3rG3jV
+The current design is intentionally editorial rather than a generic bakery template:
 
-The design uses:
-- Burgundy / cream editorial palette
-- Cormorant Garamond + Inter typography
-- Local cake artwork from `imgs/`
-- Scroll reveals
-- Gentle 2D floating and hover motion
-- Marquee ticker
-- Responsive product cards
+- Large cinematic product photography
+- Burgundy, wine and warm cream palette
+- Cormorant Garamond editorial typography
+- Inter + DM Mono utility typography
+- Scroll-triggered entrance animations
+- Animated festive ticker
+- Floating hero artwork
+- Pointer-reactive product showcase
+- Product selector tabs
+- Micro-interactions on CTAs and navigation
+- Scroll progress indicator
+- Desktop custom cursor interaction
 - Reduced-motion accessibility support
+- Responsive mobile/tablet layouts
+- Instagram-first ordering with no unnecessary checkout
+
+## Products
+
+### Rich Plum Cake
+- With or without rum
+- Egg / eggless
+- 300g / 500g
+
+### Walnut Cake
+- Egg only
+- 300g / 500g
+- Kova + walnuts
 
 ## Ordering
 
-Every primary CTA opens:
+The website intentionally keeps the conversion path simple.
+
+Every primary order CTA opens:
 
 https://www.instagram.com/carolinesbakehouse/
 
-The site intentionally does not add a cart or checkout because the current business workflow is Instagram DMs.
+Customers can ask about the current batch, size, availability and pickup/delivery details through Instagram DMs.
 
-## Run
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Build:
+Production build:
 
 ```bash
 npm run build
+npm run preview
 ```
 
 ## Stack
 
-- React
+- React 19
 - Vite
 - CSS
 - Browser-native IntersectionObserver
-- CSS keyframe motion
+- CSS keyframe animation
+- Local product imagery from `imgs/`
 
-## Images
+## Main files
 
-The cake artwork is bundled from `imgs/`, so it works in local development and production builds without temporary external image URLs.
+```text
+src/
+├── main.jsx       # page structure, interactions and content
+└── styles.css     # complete visual system, responsive layout and motion
+```
+
+## Brand direction
+
+The visual language follows the supplied Caroline’s Bakehouse references: dark festive burgundy, warm cream, elegant serif typography, handwritten/editorial accents and product photography as the hero.
+
