@@ -9,11 +9,11 @@ Figma: https://www.figma.com/design/y81NVgqrEclAtj1L3rG3jV
 The design uses:
 - Burgundy / cream editorial palette
 - Cormorant Garamond + Inter typography
-- Large product photography
+- Local cake artwork from `imgs/`
 - Scroll reveals
-- Floating product motion
+- Gentle 2D floating and hover motion
 - Marquee ticker
-- Pointer-reactive product cards
+- Responsive product cards
 - Reduced-motion accessibility support
 
 ## Ordering
@@ -45,6 +45,6 @@ npm run build
 - Browser-native IntersectionObserver
 - CSS keyframe motion
 
-## Asset note
+## Images
 
-The first implementation uses the image assets exported by the Figma design context. Those Figma MCP asset URLs are temporary. For a permanent production build, replace them with local files in `public/assets/` once the binary image files are added to the repository.
+The cake artwork is bundled from `imgs/`, so it works in local development and production builds without temporary external image URLs.

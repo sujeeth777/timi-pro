@@ -1,10 +1,10 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
+import plumCakeImage from "../imgs/rice plum cake.jpeg";
+import walnutCakeImage from "../imgs/walnut cake.jpeg";
 
 const INSTAGRAM_URL = "https://www.instagram.com/carolinesbakehouse/";
-const FIGMA_HERO_PLUM = "https://www.figma.com/api/mcp/asset/aedd2ec6-212f-45b3-9d59-f37decdd7fd5.png";
-const FIGMA_WALNUT = "https://www.figma.com/api/mcp/asset/6085af1e-3049-44fd-96b2-93ba04bfbb8b.png";
 
 const products = [
   {
@@ -12,9 +12,9 @@ const products = [
     name: "Rich Plum Cake",
     eyebrow: "THE FESTIVE CLASSIC",
     description:
-      "Rich, moist plum cake packed with luscious dried fruits, crunchy nuts and warm festive spices.",
-    meta: "500g / 300g   •   Egg / Eggless",
-    image: FIGMA_HERO_PLUM,
+      "A deep, indulgent bake packed with dried fruits, crunchy nuts and warm festive spices.",
+    details: ["With or without rum", "Egg or eggless", "300g or 500g tin"],
+    image: plumCakeImage,
   },
   {
     id: "walnut",
@@ -22,8 +22,8 @@ const products = [
     eyebrow: "KOVA + WALNUT",
     description:
       "Soft, moist cake enriched with kova and generously packed with crunchy walnuts.",
-    meta: "500g / 300g   •   Egg only",
-    image: FIGMA_WALNUT,
+    details: ["Made with egg", "300g or 500g tin", "Kova + crunchy walnuts"],
+    image: walnutCakeImage,
   },
 ];
 
@@ -56,39 +56,9 @@ function Reveal({ children, className = "", delay = 0 }) {
 }
 
 function ProductCard({ product, index }) {
-  const cardRef = useRef(null);
-
-  const handlePointerMove = (event) => {
-    const card = cardRef.current;
-    if (!card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const rect = card.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-
-    card.style.setProperty("--rx", `${(-y * 4).toFixed(2)}deg`);
-    card.style.setProperty("--ry", `${(x * 5).toFixed(2)}deg`);
-    card.style.setProperty("--mx", `${(x * 12).toFixed(2)}px`);
-    card.style.setProperty("--my", `${(y * 12).toFixed(2)}px`);
-  };
-
-  const resetPointer = () => {
-    const card = cardRef.current;
-    if (!card) return;
-    card.style.setProperty("--rx", "0deg");
-    card.style.setProperty("--ry", "0deg");
-    card.style.setProperty("--mx", "0px");
-    card.style.setProperty("--my", "0px");
-  };
-
   return (
     <Reveal delay={index * 80} className="product-reveal">
-      <article
-        ref={cardRef}
-        className="product-card"
-        onPointerMove={handlePointerMove}
-        onPointerLeave={resetPointer}
-      >
+      <article className="product-card">
         <div className="product-image-wrap">
           <img src={product.image} alt={product.name} className="product-image" />
           <div className="product-image-glow" />
@@ -99,7 +69,9 @@ function ProductCard({ product, index }) {
           <p className="product-eyebrow">{product.eyebrow}</p>
           <h3>{product.name}</h3>
           <p className="product-description">{product.description}</p>
-          <p className="product-meta">{product.meta}</p>
+          <ul className="product-details" aria-label={`${product.name} details`}>
+            {product.details.map((detail) => <li key={detail}>{detail}</li>)}
+          </ul>
           <InstagramButton className="product-button">
             Ask on Instagram
           </InstagramButton>
@@ -201,11 +173,11 @@ function App() {
         <Reveal className="hero-art" delay={180}>
           <div className="hero-ring" aria-hidden="true" />
           <div className="hero-photo-frame">
-            <img src={FIGMA_HERO_PLUM} alt="Caroline's Bakehouse rich plum cake" />
+            <img src={plumCakeImage} alt="Caroline's Bakehouse rich plum cake" />
           </div>
 
           <div className="floating-walnut">
-            <img src={FIGMA_WALNUT} alt="Caroline's Bakehouse walnut cake" />
+            <img src={walnutCakeImage} alt="Caroline's Bakehouse walnut cake" />
           </div>
 
           <div className="baked-note">baked with care ✦</div>
@@ -270,9 +242,10 @@ function App() {
       <section className="section-shell quote-section" id="story">
         <Reveal>
           <p className="quote-mark">“</p>
-          <blockquote>Artisanal bakes made with care.</blockquote>
+          <blockquote>Little-batch bakes. Big-hearted moments.</blockquote>
           <p className="quote-description">
-            Made in small batches in Hyderabad. Designed to feel like a little celebration.
+            Caroline’s Bakehouse makes festive cakes in Hyderabad with thoughtful
+            ingredients and the kind of care you can taste in every slice.
           </p>
           <p className="quote-signature">— Caroline’s Bakehouse</p>
         </Reveal>
@@ -282,6 +255,10 @@ function App() {
         <Reveal>
           <p className="section-kicker">03 / COME SAY HELLO</p>
           <h2>Your next tin is one DM away.</h2>
+          <p className="final-description">
+            Tell us which cake you have your eye on and your preferred tin size.
+            We’ll share the latest batch availability and ordering details.
+          </p>
           <p className="handle">@carolinesbakehouse</p>
           <InstagramButton>Start a DM</InstagramButton>
           <p className="footer-line">Cakes • Loaves • Seasonal Treats</p>
